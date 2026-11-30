@@ -20,3 +20,12 @@ def test_release_please_bumps_the_lockfile() -> None:
         "path": "uv.lock",
         "jsonpath": f"$.package[?(@.name.value=='{PROJECT['name']}')].version",
     } in config["packages"]["."]["extra-files"]
+
+
+def test_ci_rejects_a_stale_lockfile() -> None:
+    """`--frozen` installs from uv.lock without checking it; `--locked` fails."""
+    ci = (ROOT / ".github/workflows/ci.yml").read_text()
+    syncs = [line.strip() for line in ci.splitlines() if "uv sync" in line and "run:" in line]
+
+    assert syncs
+    assert all("--locked" in line for line in syncs), syncs
