@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.4.16](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.15...scaffold-python-cli-v0.4.16) (2026-11-30)
+
+
+### Bug Fixes
+
+* **ci:** pin the Vale style packages ([#121](https://github.com/alrayyes/scaffold-python-cli/issues/121)) ([44e1c6f](https://github.com/alrayyes/scaffold-python-cli/commit/44e1c6f7fbf81ca3be672fe270dfae2577da34da))
+* **deps:** bump the python-dependencies group with 2 updates ([#116](https://github.com/alrayyes/scaffold-python-cli/issues/116)) ([f8ca63c](https://github.com/alrayyes/scaffold-python-cli/commit/f8ca63c322b3277e54997024bb3cb0740f1ec2cc))
+
 ## [0.4.15](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.14...scaffold-python-cli-v0.4.15) (2026-11-23)
 
 
