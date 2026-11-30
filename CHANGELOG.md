@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.19](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.18...scaffold-python-cli-v0.4.19) (2026-11-30)
+
+
+### Bug Fixes
+
+* **ci:** fail on a uv.lock that doesn't match pyproject.toml ([#132](https://github.com/alrayyes/scaffold-python-cli/issues/132)) ([51d1689](https://github.com/alrayyes/scaffold-python-cli/commit/51d16894b083cb96abb08951de8ec4ef482afdfd)), closes [#130](https://github.com/alrayyes/scaffold-python-cli/issues/130)
+
 ## [0.4.18](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.17...scaffold-python-cli-v0.4.18) (2026-11-30)
 
 
