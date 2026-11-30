@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.4.18](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.17...scaffold-python-cli-v0.4.18) (2026-11-30)
+
+
+### Bug Fixes
+
+* **release:** bump the project version in uv.lock ([#129](https://github.com/alrayyes/scaffold-python-cli/issues/129)) ([b59142f](https://github.com/alrayyes/scaffold-python-cli/commit/b59142fd6fea84497c8da602be20bc5f3c9a5654))
+
+## [0.4.17](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.16...scaffold-python-cli-v0.4.17) (2026-11-30)
+
+
+### Bug Fixes
+
+* **prose:** refetch Vale styles when a pin changes ([#124](https://github.com/alrayyes/scaffold-python-cli/issues/124)) ([3cb24c5](https://github.com/alrayyes/scaffold-python-cli/commit/3cb24c56da36092a9cd5f7a956712f83c7d1f8f0))
+
 ## [0.4.16](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.15...scaffold-python-cli-v0.4.16) (2026-11-30)
 
 

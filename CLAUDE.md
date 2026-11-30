@@ -60,4 +60,5 @@ Full list and what each one does: [CONTRIBUTING.md](CONTRIBUTING.md).
   container, a real `makepkg` build/install, a real `nix build`/`nix
 run`) rather than eyeballed. A project stamped from this template
   renames `scaffold-python-cli` throughout those files (and
-  `docs/INSTALL.md`) the same day it replaces `greet`.
+  `docs/INSTALL.md` and `release-please-config.json`, which names the
+  `uv.lock` entry a release bumps) the same day it replaces `greet`.
