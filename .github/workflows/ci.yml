@@ -29,9 +29,9 @@ jobs:
           # from .python-version, which setup-uv reads without being told to.
           version: "0.12.7"
       - name: uv sync
-        # Frozen, so a drifted uv.lock fails the job rather than silently
-        # resolving to something nobody committed.
-        run: uv sync --frozen
+        # Locked, so a uv.lock that doesn't match pyproject.toml fails the job.
+        # --frozen would install from it without checking.
+        run: uv sync --locked
       - name: ruff check
         run: uv run ruff check
       - name: ruff format --check
@@ -49,7 +49,7 @@ jobs:
           # Pinned like any other toolchain. The Python version itself comes
           # from .python-version, which setup-uv reads without being told to.
           version: "0.12.7"
-      - run: uv sync --frozen
+      - run: uv sync --locked
       - name: pytest
         # --junitxml is pytest's own built-in, no new dependency: Codecov's
         # Test Analytics reads it for failure/flake history alongside the
