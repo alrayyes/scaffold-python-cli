@@ -487,7 +487,7 @@ wheels = [
 
 [[package]]
 name = "scaffold-python-cli"
-version = "0.4.15"
+version = "0.4.17"
 source = { editable = "." }
 dependencies = [
     { name = "platformdirs" },
