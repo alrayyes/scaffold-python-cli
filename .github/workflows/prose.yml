@@ -16,6 +16,9 @@ on:
     paths:
       - "**/*.md"
       - .vale.ini
+      - scripts/lint-prose.sh
+      - scripts/check-vale-pins.sh
+      - scripts/test-check-vale-pins.sh
       - .ltex.json
       - styles/**
       - scripts/lint-mechanics.sh
@@ -25,6 +28,9 @@ on:
     paths:
       - "**/*.md"
       - .vale.ini
+      - scripts/lint-prose.sh
+      - scripts/check-vale-pins.sh
+      - scripts/test-check-vale-pins.sh
       - .ltex.json
       - styles/**
       - scripts/lint-mechanics.sh
@@ -69,6 +75,9 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check the Vale packages are pinned
+        run: ./scripts/test-check-vale-pins.sh && shellcheck scripts/check-vale-pins.sh scripts/test-check-vale-pins.sh
 
       - name: Install Vale
         run: |
