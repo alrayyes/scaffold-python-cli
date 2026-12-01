@@ -26,6 +26,7 @@ on:
       - scripts/lint-mechanics.sh
       - scripts/test-lint-mechanics.sh
       - .github/workflows/prose.yml
+      - .github/ltex/**
   pull_request:
     paths:
       - "**/*.md"
@@ -40,6 +41,7 @@ on:
       - scripts/lint-mechanics.sh
       - scripts/test-lint-mechanics.sh
       - .github/workflows/prose.yml
+      - .github/ltex/**
   workflow_dispatch:
 
 permissions:
@@ -54,8 +56,8 @@ env:
   # separately and fetched by `vale sync`. No Go toolchain here to `go
   # install` it with, so this is a release binary instead.
   VALE_VERSION: v3.17.1
-  # ltex-ls-plus is pinned inside scripts/lint-mechanics.sh instead, so the
-  # hook and this workflow cannot install different versions of it.
+  # ltex-cli-plus is pinned in .github/ltex/Dockerfile, and
+  # scripts/lint-mechanics.sh runs that image with docker.
 
 jobs:
   # Mechanics: grammar, spelling, the phonetic article. These have a right
