@@ -17,10 +17,8 @@ on:
       - "**/*.md"
       - .vale.ini
       - scripts/lint-prose.sh
-      - scripts/check-vale-pins.sh
-      - scripts/test-check-vale-pins.sh
-      - scripts/sync-vale-styles.sh
-      - scripts/test-sync-vale-styles.sh
+      - scripts/vale.sh
+      - .github/vale/**
       - .ltex.json
       - styles/**
       - scripts/lint-mechanics.sh
@@ -35,10 +33,8 @@ on:
       - "**/*.md"
       - .vale.ini
       - scripts/lint-prose.sh
-      - scripts/check-vale-pins.sh
-      - scripts/test-check-vale-pins.sh
-      - scripts/sync-vale-styles.sh
-      - scripts/test-sync-vale-styles.sh
+      - scripts/vale.sh
+      - .github/vale/**
       - .ltex.json
       - styles/**
       - scripts/lint-mechanics.sh
@@ -57,13 +53,8 @@ concurrency:
   group: prose-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  # Pinned like everything else. Vale's style packages are versioned
-  # separately and fetched by `vale sync`. No Go toolchain here to `go
-  # install` it with, so this is a release binary instead.
-  VALE_VERSION: v3.17.1
-  # ltex-cli-plus is pinned in .github/ltex/Dockerfile, and
-  # scripts/lint-mechanics.sh runs that image with docker.
+# ltex-cli-plus is pinned in .github/ltex/Dockerfile, and
+# scripts/lint-mechanics.sh runs that image with docker.
 
 jobs:
   # Mechanics: grammar, spelling, the phonetic article. These have a right
@@ -90,20 +81,6 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-
-      - name: Check the Vale packages are pinned
-        run: ./scripts/test-check-vale-pins.sh && shellcheck scripts/check-vale-pins.sh scripts/test-check-vale-pins.sh
-
-      - name: Check the Vale styles follow the pins
-        run: ./scripts/test-sync-vale-styles.sh && shellcheck scripts/sync-vale-styles.sh scripts/test-sync-vale-styles.sh
-
-      - name: Install Vale
-        run: |
-          mkdir -p "$RUNNER_TEMP/vale"
-          version=${VALE_VERSION#v}
-          curl -fsSL "https://github.com/errata-ai/vale/releases/download/${VALE_VERSION}/vale_${version}_Linux_64-bit.tar.gz" \
-            | tar -xz -C "$RUNNER_TEMP/vale" vale
-          echo "$RUNNER_TEMP/vale" >> "$GITHUB_PATH"
 
       - name: Vale
         # The same script the pre-push hook runs, so the two cannot check

@@ -21,12 +21,11 @@ This file is for whoever changes this template. The
   [lefthook](https://lefthook.dev) that runs the git hooks. There's a
   `package.json`, but nothing here is JavaScript; it exists only so those
   tools resolve and stay pinned.
-- **[Vale](https://vale.sh) v3.17.1** on your `PATH`, for the style tier
-  of the prose lint — a released binary from
-  [its releases page](https://github.com/errata-ai/vale/releases/tag/v3.17.1),
-  or your package manager's pinned build. The version has to match what
-  CI runs, or the hook passes and the pipeline fails for a reason that
-  isn't obvious from the failure.
+- **[Vale](https://vale.sh)** needs nothing installed: `scripts/vale.sh` runs
+  it under docker from a
+  [container image](https://github.com/alrayyes/vale) that carries both style
+  packages. `.github/vale/Dockerfile` is the one place the image is pinned, and
+  Dependabot bumps it there.
 
   `ltex-cli-plus` needs nothing installed: the hook runs its pinned image with
   docker. The pre-push hook checks only the Markdown in your push, and all of

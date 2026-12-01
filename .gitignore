@@ -28,10 +28,5 @@ node_modules/
 # Written by the release job, not by hand.
 CHANGELOG.md
 
-# Vale's style packages, downloaded by `vale sync`.
-/styles/Google/
-/styles/proselint/
-/styles/.vale-packages
-
 # The symlink `nix build` leaves pointing into /nix/store.
 /result

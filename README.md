@@ -35,8 +35,8 @@ paragraph.
   [lefthook](https://lefthook.dev) that runs the git hooks. There's a
   `package.json`, but nothing here is JavaScript; it exists only so those
   tools resolve and stay pinned.
-- **[Vale](https://vale.sh)**, pinned in
-  [CONTRIBUTING.md](CONTRIBUTING.md#getting-set-up).
+- Docker, which runs Vale from its pinned image, as
+  [CONTRIBUTING.md](CONTRIBUTING.md#getting-set-up) describes.
 - **[gitleaks](https://github.com/gitleaks/gitleaks)** needs nothing installed:
   the pre-commit and pre-push hooks scan for secrets with its pinned image, the
   one CI runs, under docker. A hit is a leaked credential: rotate it first.

@@ -3,10 +3,9 @@
 # a floating range drifts silently and there's nothing to raise a pull
 # request about.
 #
-# Two pins Dependabot can't see, and which are updated by hand: uv's own
-# version (the `version:` input on astral-sh/setup-uv in ci.yml) and the
-# VALE_VERSION release binary in prose.yml. Neither lives anywhere
-# Dependabot's ecosystems look. The gitleaks image is tracked through the stub
+# One pin Dependabot can't see, and which is updated by hand: uv's own
+# version (the `version:` input on astral-sh/setup-uv in ci.yml). It doesn't
+# live anywhere Dependabot's ecosystems look. The gitleaks image is tracked through the stub
 # Dockerfile in .github/gitleaks/, which gitleaks.yml builds.
 version: 2
 
@@ -112,6 +111,7 @@ updates:
     directories:
       - /.github/ltex
       - /.github/shellcheck
+      - /.github/vale
     schedule:
       interval: weekly
       day: monday
