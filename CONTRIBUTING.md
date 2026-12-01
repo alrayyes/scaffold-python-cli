@@ -28,14 +28,15 @@ This file is for whoever changes this template. The
   CI runs, or the hook passes and the pipeline fails for a reason that
   isn't obvious from the failure.
 
-  `ltex-cli-plus` needs nothing installed: the hook fetches and caches it
-  on first use. The pre-push hook checks only the Markdown in your push, and
-  all of it when `.ltex.json` or `scripts/lint-mechanics.sh` changed. CI, and
-  `bun run lint:mechanics` by hand, check every document.
+  `ltex-cli-plus` needs nothing installed: the hook runs its pinned image with
+  docker. The pre-push hook checks only the Markdown in your push, and all of
+  it when `.ltex.json`, `scripts/lint-mechanics.sh` or the image pin in
+  `.github/ltex/Dockerfile` changed. CI, and `bun run lint:mechanics` by hand,
+  check every document.
 
-- **[gitleaks](https://github.com/gitleaks/gitleaks)** on your `PATH`, for
-  the secret scan the commit and push hooks run. Your package manager's build
-  is fine; CI runs the version pinned in `.github/gitleaks/Dockerfile`.
+- **[gitleaks](https://github.com/gitleaks/gitleaks)** needs nothing installed:
+  the pre-commit and pre-push hooks scan for secrets with its pinned image, the
+  one CI runs, under docker. A hit is a leaked credential: rotate it first.
 
 Two commands install the linters and the git hooks:
 

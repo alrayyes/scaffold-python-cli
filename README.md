@@ -37,8 +37,9 @@ paragraph.
   tools resolve and stay pinned.
 - **[Vale](https://vale.sh)**, pinned in
   [CONTRIBUTING.md](CONTRIBUTING.md#getting-set-up).
-- **[gitleaks](https://github.com/gitleaks/gitleaks)**, pinned in
-  [CONTRIBUTING.md](CONTRIBUTING.md#getting-set-up).
+- **[gitleaks](https://github.com/gitleaks/gitleaks)** needs nothing installed:
+  the pre-commit and pre-push hooks scan for secrets with its pinned image, the
+  one CI runs, under docker. A hit is a leaked credential: rotate it first.
 - No external services. Configuration is optional — see Usage below.
 
 ## Installation
