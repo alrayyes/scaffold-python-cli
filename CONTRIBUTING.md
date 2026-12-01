@@ -34,9 +34,9 @@ This file is for whoever changes this template. The
   `.github/ltex/Dockerfile` changed. CI, and `bun run lint:mechanics` by hand,
   check every document.
 
-- **[gitleaks](https://github.com/gitleaks/gitleaks)** on your `PATH`, for
-  the secret scan the commit and push hooks run. Your package manager's build
-  is fine; CI runs the version pinned in `.github/gitleaks/Dockerfile`.
+- **[gitleaks](https://github.com/gitleaks/gitleaks)** needs nothing installed:
+  the pre-commit and pre-push hooks scan for secrets with its pinned image, the
+  one CI runs, under docker. A hit is a leaked credential: rotate it first.
 
 Two commands install the linters and the git hooks:
 
