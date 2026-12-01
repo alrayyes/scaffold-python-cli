@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.20](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.19...scaffold-python-cli-v0.4.20) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump platformdirs ([#141](https://github.com/alrayyes/scaffold-python-cli/issues/141)) ([677fc1d](https://github.com/alrayyes/scaffold-python-cli/commit/677fc1db4228cf1103daa6963f381b8594ffed46))
+
 ## [0.4.19](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.18...scaffold-python-cli-v0.4.19) (2026-11-30)
 
 
