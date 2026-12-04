@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.21](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.20...scaffold-python-cli-v0.4.21) (2026-12-04)
+
+
+### Bug Fixes
+
+* **ci:** keep tool image pins outside .github/ ([#151](https://github.com/alrayyes/scaffold-python-cli/issues/151)) ([8b255b2](https://github.com/alrayyes/scaffold-python-cli/commit/8b255b219a38ed9350b4bbecc476506bb69d13d1))
+
 ## [0.4.20](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.19...scaffold-python-cli-v0.4.20) (2026-12-01)
 
 
