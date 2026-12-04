@@ -26,7 +26,7 @@ scripts.scaffold-python-cli = "scaffold_python_cli:main"
 dev = [
   "click-man==0.6.0",
   "pyinstaller==6.22.3",
-  "pyproject-fmt==2.31.2",
+  "pyproject-fmt==2.31.3",
   "pytest==9.2.0",
   "pytest-cov==7.1",
   "ruff==0.17.6",
