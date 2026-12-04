@@ -6,7 +6,7 @@
 # One pin Dependabot can't see, and which is updated by hand: uv's own
 # version (the `version:` input on astral-sh/setup-uv in ci.yml). It doesn't
 # live anywhere Dependabot's ecosystems look. The gitleaks image is tracked through the stub
-# Dockerfile in .github/gitleaks/, which gitleaks.yml builds.
+# Dockerfile in docker/gitleaks/, which gitleaks.yml builds.
 version: 2
 
 updates:
@@ -85,7 +85,7 @@ updates:
   # Dependabot doesn't read a workflow's `container:`, so the pin lives here.
   # ci: because it changes the pipeline, not what ships.
   - package-ecosystem: docker
-    directory: /.github/gitleaks
+    directory: /docker/gitleaks
     schedule:
       interval: weekly
       day: monday
@@ -109,9 +109,9 @@ updates:
   # Dependabot reads Dockerfiles and not a script.
   - package-ecosystem: docker
     directories:
-      - /.github/ltex
-      - /.github/shellcheck
-      - /.github/vale
+      - /docker/ltex
+      - /docker/shellcheck
+      - /docker/vale
     schedule:
       interval: weekly
       day: monday
