@@ -17,7 +17,7 @@ fail() {
   failed=1
 }
 
-mkdir -p "$tmp/bin" "$tmp/nodocker" "$tmp/repo/.github"
+mkdir -p "$tmp/bin" "$tmp/nodocker" "$tmp/repo/docker"
 cat >"$tmp/bin/docker" <<FAKE
 #!/usr/bin/env sh
 printf '%s\n' "\$*" >"$tmp/args"
@@ -28,7 +28,7 @@ chmod +x "$tmp/bin/docker"
 image="koalaman/shellcheck:v0.0.0@sha256:$(printf '%064d' 1)"
 cd "$tmp/repo"
 git init -q
-echo "FROM $image" >.github/Dockerfile
+echo "FROM $image" >docker/Dockerfile
 git add -A
 git -c user.name=t -c user.email=t@example.invalid -c commit.gpgsign=false commit -qm pin
 
