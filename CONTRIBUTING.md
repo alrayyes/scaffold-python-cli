@@ -24,13 +24,13 @@ This file is for whoever changes this template. The
 - **[Vale](https://vale.sh)** needs nothing installed: `scripts/vale.sh` runs
   it under docker from a
   [container image](https://github.com/alrayyes/vale) that carries both style
-  packages. `.github/vale/Dockerfile` is the one place the image is pinned, and
+  packages. `docker/vale/Dockerfile` is the one place the image is pinned, and
   Dependabot bumps it there.
 
   `ltex-cli-plus` needs nothing installed: the hook runs its pinned image with
   docker. The pre-push hook checks only the Markdown in your push, and all of
   it when `.ltex.json`, `scripts/lint-mechanics.sh` or the image pin in
-  `.github/ltex/Dockerfile` changed. CI, and `bun run lint:mechanics` by hand,
+  `docker/ltex/Dockerfile` changed. CI, and `bun run lint:mechanics` by hand,
   check every document.
 
 - **[gitleaks](https://github.com/gitleaks/gitleaks)** needs nothing installed:

@@ -18,14 +18,14 @@ on:
       - .vale.ini
       - scripts/lint-prose.sh
       - scripts/vale.sh
-      - .github/vale/**
+      - docker/vale/**
       - .ltex.json
       - styles/**
       - scripts/lint-mechanics.sh
       - scripts/test-lint-mechanics.sh
       - .github/workflows/prose.yml
-      - .github/ltex/**
-      - .github/shellcheck/**
+      - docker/ltex/**
+      - docker/shellcheck/**
       - scripts/hook-tool.sh
       - scripts/test-hook-tool.sh
   pull_request:
@@ -34,14 +34,14 @@ on:
       - .vale.ini
       - scripts/lint-prose.sh
       - scripts/vale.sh
-      - .github/vale/**
+      - docker/vale/**
       - .ltex.json
       - styles/**
       - scripts/lint-mechanics.sh
       - scripts/test-lint-mechanics.sh
       - .github/workflows/prose.yml
-      - .github/ltex/**
-      - .github/shellcheck/**
+      - docker/ltex/**
+      - docker/shellcheck/**
       - scripts/hook-tool.sh
       - scripts/test-hook-tool.sh
   workflow_dispatch:
@@ -53,7 +53,7 @@ concurrency:
   group: prose-${{ github.ref }}
   cancel-in-progress: true
 
-# ltex-cli-plus is pinned in .github/ltex/Dockerfile, and
+# ltex-cli-plus is pinned in docker/ltex/Dockerfile, and
 # scripts/lint-mechanics.sh runs that image with docker.
 
 jobs:
