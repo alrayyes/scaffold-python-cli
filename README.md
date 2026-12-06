@@ -31,7 +31,7 @@ paragraph.
   Confirm it worked with `uv --version`.
 
 - **[bun](https://bun.sh)**, for the tooling that isn't Python —
-  commitlint, Prettier, markdownlint, and the
+  commitlint, Biome, markdownlint, and the
   [lefthook](https://lefthook.dev) that runs the git hooks. There's a
   `package.json`, but nothing here is JavaScript; it exists only so those
   tools resolve and stay pinned.

@@ -17,7 +17,7 @@ This file is for whoever changes this template. The
   and installs everything pinned in `uv.lock`.
 
 - **[bun](https://bun.sh)** for the tooling that isn't Python —
-  commitlint, Prettier, markdownlint, and the
+  commitlint, Biome, markdownlint, and the
   [lefthook](https://lefthook.dev) that runs the git hooks. There's a
   `package.json`, but nothing here is JavaScript; it exists only so those
   tools resolve and stay pinned.
@@ -60,7 +60,7 @@ uv run ruff check          # the linter
 uv run ruff check --fix    # its fixer
 uv run ruff format         # the formatter; add --check for the check-only form
 
-bun run format:check       # prettier --check, add --write to fix
+bun run format:check       # biome format, add --write to fix
 bun run lint:md
 bun run lint:prose         # vale
 bun run lint:mechanics     # ltex-cli-plus, every document
