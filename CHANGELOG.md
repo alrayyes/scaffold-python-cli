@@ -1,5 +1,17 @@
 # Changelog
 
+## [0.4.23](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.22...scaffold-python-cli-v0.4.23) (2026-12-20)
+
+
+### Bug Fixes
+
+* allow uv-build 0.14 in the build requirement ([#173](https://github.com/alrayyes/scaffold-python-cli/issues/173)) ([afc0d0b](https://github.com/alrayyes/scaffold-python-cli/commit/afc0d0b4d0ce4c324fecb1df24ad1b9fe77e4ba7))
+
+
+### Documentation
+
+* say the Actions event policy is already enforced ([#171](https://github.com/alrayyes/scaffold-python-cli/issues/171)) ([02c01a6](https://github.com/alrayyes/scaffold-python-cli/commit/02c01a66f269231794310a8cdd3d74d54d428f94))
+
 ## [0.4.22](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.21...scaffold-python-cli-v0.4.22) (2026-12-14)
 
 
