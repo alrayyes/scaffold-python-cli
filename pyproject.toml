@@ -38,19 +38,19 @@ line-length = 100
 format.indent-style = "space"
 format.quote-style = "double"
 lint.select = [
-  "B",   # flake8-bugbear
-  "C4",  # flake8-comprehensions
-  "E",   # pycodestyle errors
-  "F",   # pyflakes
-  "I",   # isort
-  "N",   # pep8-naming
-  "SIM", # flake8-simplify
-  "UP",  # pyupgrade
-  "W",   # pycodestyle warnings
-  "BLE",  # flake8-blind-except
-  "G",  # flake8-logging-format
-  "LOG",  # flake8-logging
-  "TRY400",  # logger.exception inside except
+  "B",      # flake8-bugbear
+  "BLE",    # flake8-blind-except
+  "C4",     # flake8-comprehensions
+  "E",      # pycodestyle errors
+  "F",      # pyflakes
+  "G",      # flake8-logging-format
+  "I",      # isort
+  "LOG",    # flake8-logging
+  "N",      # pep8-naming
+  "SIM",    # flake8-simplify
+  "TRY400", # logger.exception inside except
+  "UP",     # pyupgrade
+  "W",      # pycodestyle warnings
 ]
 lint.ignore = [
   "E501", # line too long (handled by the formatter)
