@@ -47,6 +47,10 @@ lint.select = [
   "SIM", # flake8-simplify
   "UP",  # pyupgrade
   "W",   # pycodestyle warnings
+  "BLE",  # flake8-blind-except
+  "G",  # flake8-logging-format
+  "LOG",  # flake8-logging
+  "TRY400",  # logger.exception inside except
 ]
 lint.ignore = [
   "E501", # line too long (handled by the formatter)
