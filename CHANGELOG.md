@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.24](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.23...scaffold-python-cli-v0.4.24) (2026-12-21)
+
+
+### Bug Fixes
+
+* **deps:** bump the python-dependencies group across 1 directory with 4 updates ([#176](https://github.com/alrayyes/scaffold-python-cli/issues/176)) ([ea32a53](https://github.com/alrayyes/scaffold-python-cli/commit/ea32a53f32186c100595d4ab479817673fbead6b))
+
 ## [0.4.23](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.22...scaffold-python-cli-v0.4.23) (2026-12-20)
 
 
