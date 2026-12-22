@@ -7,7 +7,7 @@
 # a container, only a `pyinstaller` build stage for scripts/build-binary.sh
 # to freeze the CLI in. A project stamped from this template that wants
 # a runtime image adds a final stage the day it needs one.
-FROM ghcr.io/astral-sh/uv:0.12.7@sha256:95f2aa1fe59274951cfe9b0cbc7972e879ff1004bc8945d130a32eb0dbd85945 AS uv
+FROM ghcr.io/astral-sh/uv:0.14.0@sha256:63f073253f2826c7776cfd6072c08003422c4ada0ed87c7edc734ad2358f2c7f AS uv
 FROM python:3.14-slim-bookworm@sha256:9ab8d9c8514b44f90cf0029dd42fdd7e9e211e639c8b995304cc04568dee900f AS builder
 
 COPY --from=uv /uv /usr/local/bin/uv
