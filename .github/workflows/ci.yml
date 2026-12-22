@@ -27,7 +27,7 @@ jobs:
         with:
           # Pinned like any other toolchain. The Python version itself comes
           # from .python-version, which setup-uv reads without being told to.
-          version: "0.12.7"
+          version: "0.14.0"
       - name: uv sync
         # Locked, so a uv.lock that doesn't match pyproject.toml fails the job.
         # --frozen would install from it without checking.
@@ -48,7 +48,7 @@ jobs:
         with:
           # Pinned like any other toolchain. The Python version itself comes
           # from .python-version, which setup-uv reads without being told to.
-          version: "0.12.7"
+          version: "0.14.0"
       - run: uv sync --locked
       - name: pytest
         # --junitxml is pytest's own built-in, no new dependency: Codecov's
@@ -222,12 +222,14 @@ jobs:
         with:
           # Pinned like any other toolchain. The Python version itself comes
           # from .python-version, which setup-uv reads without being told to.
-          version: "0.12.7"
+          version: "0.14.0"
       - name: uv build
         # Proves the wheel and sdist still build before anyone merges.
         # Nothing publishes them — this template doesn't wire a registry up;
         # a project stamped from it adds that the day it needs one.
-        run: uv build
+        run: |
+          uv build
+          python3 scripts/check-sdist-format.py dist/*.tar.gz
 
   # No release-job counterpart, unlike package-linux — a flake has
   # nothing to publish. `nix run github:alrayyes/scaffold-python-cli`
