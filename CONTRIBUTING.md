@@ -59,6 +59,7 @@ uv run pytest --cov=scaffold_python_cli --cov-report=term-missing
 uv run ruff check          # the linter
 uv run ruff check --fix    # its fixer
 uv run ruff format         # the formatter; add --check for the check-only form
+uv run vulture             # functions and names nothing uses, report only
 
 bun run format:check       # biome format, add --write to fix
 bun run lint:md
@@ -77,6 +78,25 @@ file, not on day one of a template nobody's used yet. Tests live in
 `tests/test_cli.py`, driven through `typer.testing.CliRunner` — Typer's
 wrapper over Click's own test runner, invoking the command in-process
 rather than shelling out.
+
+## Dead code
+
+ruff finds unused imports and variables, not a function nothing calls.
+[vulture](https://github.com/jendrikseipp/vulture) does. It runs in CI only,
+over `src` and never `tests`, so code only a test calls still shows up. A
+finding never fails the build. A broken run does. Its settings are under
+`[tool.vulture]` in `pyproject.toml`.
+
+The findings that were there when the check arrived are in
+`vulture_whitelist.py`. Entries match by name, so one hides every unused
+function or variable with that name. To rebuild the list, and only to remove
+entries:
+
+```sh
+uv run vulture src --make-whitelist > vulture_whitelist.py
+```
+
+vulture still reads `ignore_decorators` from `pyproject.toml` here.
 
 ## Commit messages
 
