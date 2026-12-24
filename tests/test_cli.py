@@ -7,8 +7,6 @@ from typer.testing import CliRunner
 
 from scaffold_python_cli.cli import app
 from scaffold_python_cli.config import (
-    API_TOKEN_COMMAND_ENV_VAR,
-    API_TOKEN_ENV_VAR,
     VERBOSE_ENV_VAR,
     config_file_path,
     load_file_config,
@@ -22,8 +20,8 @@ runner = CliRunner()
 def isolated_config_home(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> Path:
     monkeypatch.setenv("XDG_CONFIG_HOME", str(tmp_path))
     monkeypatch.delenv(VERBOSE_ENV_VAR, raising=False)
-    monkeypatch.delenv(API_TOKEN_ENV_VAR, raising=False)
-    monkeypatch.delenv(API_TOKEN_COMMAND_ENV_VAR, raising=False)
+    monkeypatch.delenv("SCAFFOLD_PYTHON_CLI_API_TOKEN", raising=False)
+    monkeypatch.delenv("SCAFFOLD_PYTHON_CLI_API_TOKEN_COMMAND", raising=False)
     return tmp_path
 
 
@@ -216,7 +214,7 @@ def test_greet_reports_authenticated_with_a_literal_api_token_flag() -> None:
 
 
 def test_api_token_env_var_is_picked_up(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv(API_TOKEN_ENV_VAR, "env-token")
+    monkeypatch.setenv("SCAFFOLD_PYTHON_CLI_API_TOKEN", "env-token")
 
     result = runner.invoke(app, ["--verbose", "greet"])
 
