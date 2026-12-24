@@ -8,9 +8,9 @@
 A GitHub template for a Python command-line tool. Run `gh repo create
 my-real-project --template alrayyes/scaffold-python-cli` and you get a
 project with the conventions already wired in — pinned tooling, a
-[Typer](https://typer.tiangolo.com) command, prose linting, secret
-scanning, and release automation — rather than a blank directory and a
-checklist to work through by hand.
+[Typer](https://typer.tiangolo.com) command, a dead-code report, prose
+linting, secret scanning, and release automation — rather than a blank
+directory and a checklist to work through by hand.
 
 It isn't a product on its own. The one command it ships, `greet`, exists
 so the whole chain — code, tests, hooks, CI — has something real to run
