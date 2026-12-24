@@ -26,8 +26,6 @@ import tomli_w
 APP_NAME = "scaffold-python-cli"
 ENV_PREFIX = "SCAFFOLD_PYTHON_CLI"
 VERBOSE_ENV_VAR = f"{ENV_PREFIX}_VERBOSE"
-API_TOKEN_ENV_VAR = f"{ENV_PREFIX}_API_TOKEN"
-API_TOKEN_COMMAND_ENV_VAR = f"{ENV_PREFIX}_API_TOKEN_COMMAND"
 
 
 class SecretCommandError(RuntimeError):
