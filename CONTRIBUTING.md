@@ -122,9 +122,12 @@ Dependabot's pull requests merge themselves. It titles a bump of a transitive
 development dependency `fix:`, which would cut a release, so
 `scripts/squash-subject.py` reads `uv.lock` and merges such a bump as `chore:`,
 and a development bump that changes a shipped package as `fix:`.
-`pyinstaller`, `pyinstaller-hooks-contrib`,
-`packaging` and `setuptools` count as
-shipped, because their code is inside the binary.
+`pyinstaller` and `pyinstaller-hooks-contrib` count as shipped, because their
+code is inside the binary.
+
+The binary is built from the runtime dependencies plus the `binary` dependency
+group, because `pyinstaller` picks up whatever else is installed.
+`scripts/check-binary.sh` fails the build if a development tool gets in.
 
 Once a pull request's checks are green, squash-merge it and delete the
 branch. [release-please](https://github.com/googleapis/release-please)
