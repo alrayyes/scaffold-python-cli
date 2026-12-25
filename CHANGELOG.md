@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.25](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.24...scaffold-python-cli-v0.4.25) (2026-12-25)
+
+
+### Documentation
+
+* **openspec:** archive require-real-status-checks ([#194](https://github.com/alrayyes/scaffold-python-cli/issues/194)) ([9542413](https://github.com/alrayyes/scaffold-python-cli/commit/9542413c295abbdeacc1b7f72638bc99070942fd))
+
 ## [0.4.24](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.23...scaffold-python-cli-v0.4.24) (2026-12-21)
 
 
