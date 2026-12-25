@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.27](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.26...scaffold-python-cli-v0.4.27) (2026-12-25)
+
+
+### Bug Fixes
+
+* **deps:** bump pygments from 2.21.0 to 2.21.1 in the python-dependencies group ([#208](https://github.com/alrayyes/scaffold-python-cli/issues/208)) ([db0b301](https://github.com/alrayyes/scaffold-python-cli/commit/db0b3012200e8521f79d69dd479020024c9f1390))
+
 ## [0.4.26](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.25...scaffold-python-cli-v0.4.26) (2026-12-25)
 
 
