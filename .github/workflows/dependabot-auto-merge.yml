@@ -7,7 +7,8 @@
 # and a second copy of the token there is one that rotation misses.
 #
 # That event hands the job secrets, so two rules hold: it never checks out or
-# runs the pull request's code, and it only acts on a pull request Dependabot
+# runs the pull request's code (its uv.lock is only read as data, and the script
+# that reads it comes from the base commit), and it only acts on a pull request Dependabot
 # opened from a branch in this repository. The gate reads the pull request's
 # author, never github.actor: the actor is whoever caused the event, and
 # `@dependabot recreate` on a fork's pull request makes that Dependabot.
@@ -35,8 +36,26 @@ jobs:
       #
       # RELEASE_TOKEN, not GITHUB_TOKEN: a merge made with GITHUB_TOKEN starts
       # no workflows, so release.yml would never run for the merged bump.
+      #
+      # The subject decides whether a release is cut, so it's worked out from
+      # uv.lock (scripts/squash-subject.py). Auto-merge keeps the subject it
+      # was armed with, so disarm first: a rebase can change what's in the bump.
       - name: Enable auto-merge
-        run: gh pr merge --auto --squash "$PR_URL"
+        run: |
+          fetch() {
+            gh api -H 'Accept: application/vnd.github.raw+json' \
+              "repos/$GITHUB_REPOSITORY/contents/$1?ref=$2" > "$RUNNER_TEMP/$3"
+          }
+          fetch scripts/squash-subject.py "$BASE_SHA" squash-subject.py
+          fetch uv.lock "$BASE_SHA" base.lock
+          fetch uv.lock "$HEAD_SHA" head.lock
+          subject=$(python3 -I "$RUNNER_TEMP/squash-subject.py" "$TITLE" "$RUNNER_TEMP/base.lock" "$RUNNER_TEMP/head.lock")
+          gh pr merge --disable-auto "$PR_URL" || true
+          gh pr merge --auto --squash --subject "$subject (#$NUMBER)" "$PR_URL"
         env:
           PR_URL: ${{ github.event.pull_request.html_url }}
+          NUMBER: ${{ github.event.pull_request.number }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
           GH_TOKEN: ${{ secrets.RELEASE_TOKEN }}
