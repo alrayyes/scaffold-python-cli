@@ -1,5 +1,5 @@
 # Deliberately ungated: a secret can be committed to any file, so there's no
-# diff this is safe to skip for — no `paths:` filter, unlike prose.yml.
+# diff this is safe to skip for — no `paths:` filter, unlike prose.yml's push.
 name: gitleaks
 
 on:
