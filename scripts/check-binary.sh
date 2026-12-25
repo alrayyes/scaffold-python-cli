@@ -9,8 +9,16 @@ if python -c 'import pytest' 2>/dev/null; then
   exit 1
 fi
 
-found=$(pyi-archive_viewer -r -l "$1" |
-  grep -oE "'(_pytest|pytest|mypy|mutmut|ruff|bandit|testcontainers)[.']" | sort -u || true)
+listing=$(pyi-archive_viewer -r -l "$1")
+# A listing without the project's own package means nothing was inspected.
+name=$(basename "$1")
+if ! grep -qF "'${name//-/_}" <<<"$listing"; then
+  echo "cannot read the contents of $1" >&2
+  exit 1
+fi
+
+tools='_pytest|pytest|mypy|mutmut|ruff|bandit|testcontainers|vulture|coverage|pip_audit|click_man'
+found=$(grep -oE "'($tools)[.']" <<<"$listing" | sort -u || true)
 if [ -n "$found" ]; then
   echo "development tools in $1: $(echo "$found" | tr -d "'." | tr '\n' ' ')" >&2
   exit 1
