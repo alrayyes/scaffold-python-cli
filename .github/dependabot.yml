@@ -28,10 +28,11 @@ updates:
       # bump ships in the built package, so it's a change to what ships
       # whether or not it's security-relevant, and fix: cuts the patch
       # release the same way any other fix does. A `[dependency-groups.dev]`
-      # bump (click-man, pyinstaller, pyproject-fmt, pytest, pytest-cov,
-      # ruff) never ships in the package itself, so it stays chore: and
-      # releases nothing. github-actions below stays ci: — it changes the
-      # pipeline, not the artifact.
+      # bump (click-man, pyproject-fmt, pytest, pytest-cov, ruff) doesn't
+      # ship, so it stays chore: and releases nothing. The exceptions are
+      # pyinstaller and the others whose code is inside the binary, listed in
+      # scripts/squash-subject.py. github-actions below stays ci: — it changes
+      # the pipeline, not the artifact.
       prefix: fix
       prefix-development: chore
       include: scope
