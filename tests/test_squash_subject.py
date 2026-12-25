@@ -53,6 +53,16 @@ def test_shipped_bump_keeps_its_title(tmp_path: Path, package: str) -> None:
     assert subject(tmp_path, TITLE, lock(**{package: "2", "pluggy": "2"})) == TITLE
 
 
+def test_shipped_change_in_a_development_bump_releases(tmp_path: Path) -> None:
+    assert subject(tmp_path, RELEASELESS, lock(pytest="2", click="2")) == TITLE
+
+
+def test_a_lock_without_the_project_is_an_error(tmp_path: Path) -> None:
+    headless = lock(pluggy="2").replace('editable = "."', 'registry = "x"')
+    with pytest.raises(subprocess.CalledProcessError):
+        subject(tmp_path, TITLE, headless)
+
+
 def test_unchanged_lock_keeps_its_title(tmp_path: Path) -> None:
     assert subject(tmp_path, TITLE, lock()) == TITLE
 
@@ -65,4 +75,5 @@ def test_releaseless_title_is_left_alone(tmp_path: Path) -> None:
 def test_auto_merge_uses_the_subject_and_drops_a_stale_one() -> None:
     workflow = (ROOT / ".github/workflows/dependabot-auto-merge.yml").read_text()
     assert 'fetch scripts/squash-subject.py "$BASE_SHA"' in workflow
-    assert workflow.index("--disable-auto") < workflow.index('--subject "$subject')
+    # Disarmed before anything that can fail, or a stale subject stays armed.
+    assert workflow.index("--disable-auto") < workflow.index("fetch scripts/")

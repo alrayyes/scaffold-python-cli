@@ -28,8 +28,11 @@ def is_project(package: dict) -> bool:
 
 def shipped(packages: list[dict]) -> set[str]:
     """Names reachable from what the project depends on, dev groups excluded."""
+    projects = list(filter(is_project, packages))
+    if not projects:
+        raise ValueError("uv.lock has no entry for the project itself")
     todo = []
-    for project in filter(is_project, packages):
+    for project in projects:
         todo += project.get("dependencies", [])
         for extra in project.get("optional-dependencies", {}).values():
             todo += extra
@@ -53,7 +56,10 @@ def shipped(packages: list[dict]) -> set[str]:
 def main(title: str, base_path: str, head_path: str) -> None:
     base, head = read(base_path), read(head_path)
     changed = {name for name, _ in versions(base) ^ versions(head)}
-    if changed and not changed & (shipped(base) | shipped(head)):
+    if changed & (shipped(base) | shipped(head)):
+        # A development bump can drag a shipped package along with it.
+        title = re.sub(r"^chore\(deps-dev\):", "fix(deps):", title)
+    elif changed:
         title = re.sub(r"^fix(\([^)]*\))?:", "chore(deps-dev):", title)
     print(title)
 

@@ -120,7 +120,8 @@ message on `main`.
 
 Dependabot's pull requests merge themselves. It titles a bump of a transitive
 development dependency `fix:`, which would cut a release, so
-`scripts/squash-subject.py` reads `uv.lock` and merges such a bump as `chore:`.
+`scripts/squash-subject.py` reads `uv.lock` and merges such a bump as `chore:`,
+and a development bump that changes a shipped package as `fix:`.
 
 Once a pull request's checks are green, squash-merge it and delete the
 branch. [release-please](https://github.com/googleapis/release-please)
