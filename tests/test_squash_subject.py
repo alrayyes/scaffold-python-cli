@@ -63,16 +63,17 @@ def test_shipped_change_in_a_development_bump_releases(tmp_path: Path) -> None:
     assert subject(tmp_path, RELEASELESS, lock(pytest="2", click="2")) == TITLE
 
 
-@pytest.mark.parametrize(
-    "package", ["pyinstaller", "pyinstaller-hooks-contrib", "packaging", "setuptools"]
-)
+@pytest.mark.parametrize("package", ["pyinstaller", "pyinstaller-hooks-contrib"])
 @pytest.mark.parametrize("title", [TITLE, RELEASELESS])
 def test_code_bundled_into_the_binary_releases(tmp_path: Path, package: str, title: str) -> None:
     assert subject(tmp_path, title, lock(**{package: "2"})) == TITLE
 
 
-def test_a_build_only_dependency_of_the_bundler_does_not_release(tmp_path: Path) -> None:
-    assert subject(tmp_path, TITLE, lock(altgraph="2")) == RELEASELESS
+@pytest.mark.parametrize("package", ["altgraph", "packaging", "setuptools"])
+def test_a_build_only_dependency_of_the_bundler_does_not_release(
+    tmp_path: Path, package: str
+) -> None:
+    assert subject(tmp_path, TITLE, lock(**{package: "2"})) == RELEASELESS
 
 
 def test_a_lock_without_the_project_is_an_error(tmp_path: Path) -> None:

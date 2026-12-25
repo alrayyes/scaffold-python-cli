@@ -24,7 +24,11 @@ RUN uv sync --frozen --no-dev --no-editable
 FROM builder AS pyinstaller
 # PyInstaller shells out to objdump to inspect the shared libraries it
 # bundles; not part of the slim base image.
+# --exclude-module setuptools: drop that flag if the project needs setuptools at
+# runtime, or the build passes and the binary fails to import it.
 RUN apt-get update && apt-get install -y --no-install-recommends binutils=2.40-2 \
   && rm -rf /var/lib/apt/lists/*
-RUN uv sync --frozen --no-editable && \
-  uv run pyinstaller --onefile --name scaffold-python-cli --distpath /dist /build/.venv/bin/scaffold-python-cli
+RUN uv sync --frozen --no-dev --group binary --no-editable && \
+  uv run --no-sync pyinstaller --onefile --exclude-module setuptools --name scaffold-python-cli --distpath /dist /build/.venv/bin/scaffold-python-cli
+COPY scripts/check-binary.sh scripts/
+RUN PATH="/build/.venv/bin:$PATH" scripts/check-binary.sh /dist/scaffold-python-cli

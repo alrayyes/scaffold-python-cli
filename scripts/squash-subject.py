@@ -12,9 +12,9 @@ import tomllib
 from pathlib import Path
 
 # Development dependencies whose code ends up inside the released binary: the
-# bootloader, the runtime hooks and the modules PyInstaller pulls in with them
-# (check with `pyi-archive_viewer`). Its other dependencies are build-time only.
-BUNDLED = {"pyinstaller", "pyinstaller-hooks-contrib", "packaging", "setuptools"}
+# bootloader and the runtime hooks. Its other dependencies are build-time only
+# (check with `pyi-archive_viewer`).
+BUNDLED = {"pyinstaller", "pyinstaller-hooks-contrib"}
 
 
 def read(path: str) -> list[dict]:
