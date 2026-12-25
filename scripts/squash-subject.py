@@ -11,6 +11,10 @@ import sys
 import tomllib
 from pathlib import Path
 
+# Development dependencies whose code ends up inside the released binary: the
+# bootloader and the runtime hooks. Their own dependencies are build-time only.
+BUNDLED = {"pyinstaller", "pyinstaller-hooks-contrib"}
+
 
 def read(path: str) -> list[dict]:
     return tomllib.loads(Path(path).read_text())["package"]
@@ -56,7 +60,7 @@ def shipped(packages: list[dict]) -> set[str]:
 def main(title: str, base_path: str, head_path: str) -> None:
     base, head = read(base_path), read(head_path)
     changed = {name for name, _ in versions(base) ^ versions(head)}
-    if changed & (shipped(base) | shipped(head)):
+    if changed & (shipped(base) | shipped(head) | BUNDLED):
         # A development bump can drag a shipped package along with it.
         title = re.sub(r"^chore\(deps-dev\):", "fix(deps):", title)
     elif changed:
