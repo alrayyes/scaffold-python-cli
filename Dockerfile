@@ -24,6 +24,8 @@ RUN uv sync --frozen --no-dev --no-editable
 FROM builder AS pyinstaller
 # PyInstaller shells out to objdump to inspect the shared libraries it
 # bundles; not part of the slim base image.
+# --exclude-module setuptools: drop that flag if the project needs setuptools at
+# runtime, or the build passes and the binary fails to import it.
 RUN apt-get update && apt-get install -y --no-install-recommends binutils=2.40-2 \
   && rm -rf /var/lib/apt/lists/*
 RUN uv sync --frozen --no-dev --group binary --no-editable && \
