@@ -118,6 +118,11 @@ squash merge defaults its commit message to the pull request title, so this
 is the only check standing between a badly titled pull request and a bad
 message on `main`.
 
+Dependabot's pull requests merge themselves. It titles a bump of a transitive
+development dependency `fix:`, which would cut a release, so
+`scripts/squash-subject.py` reads `uv.lock` and merges such a bump as `chore:`,
+and a development bump that changes a shipped package as `fix:`.
+
 Once a pull request's checks are green, squash-merge it and delete the
 branch. [release-please](https://github.com/googleapis/release-please)
 reads the Conventional Commits on `main` and keeps a release pull request
