@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.4.28](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.27...scaffold-python-cli-v0.4.28) (2026-12-25)
+
+
+### Bug Fixes
+
+* keep development dependencies out of the binary build ([#210](https://github.com/alrayyes/scaffold-python-cli/issues/210)) ([1ebcdd8](https://github.com/alrayyes/scaffold-python-cli/commit/1ebcdd8bd1d8233f76e9259fae6d4d562088bb00))
+
 ## [0.4.27](https://github.com/alrayyes/scaffold-python-cli/compare/scaffold-python-cli-v0.4.26...scaffold-python-cli-v0.4.27) (2026-12-25)
 
 
